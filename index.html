@@ -1,12 +1,619 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>ALFREDO B SINFUEGO JR // CYBER_RESUME_V2.0</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Orbitron (Futuristic Headers), Share Tech Mono (Terminal), Inter (Clean Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Cyber Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind Config for Custom Colors & Fonts -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            bg: '#0a0a0f',
+                            card: '#11111a',
+                            cyan: '#00f3ff',
+                            magenta: '#ff0055',
+                            green: '#00ff9d',
+                            purple: '#9d00ff',
+                            border: '#1f243a'
+                        }
+                    },
+                    fontFamily: {
+                        orbitron: ['Orbitron', 'sans-serif'],
+                        mono: ['"Share Tech Mono"', 'monospace'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base Cyber Environment */
+        body {
+            background-color: #0a0a0f;
+            color: #e2e8f0;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Cybernetic Perspective Grid Overlay */
+        .cyber-grid {
+            position: fixed;
+            inset: 0;
+            background-image: 
+                linear-gradient(to right, rgba(0, 243, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 243, 255, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Subtle CRT Scanline Effect */
+        .scanlines {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(
+                rgba(18, 16, 16, 0) 50%, 
+                rgba(0, 0, 0, 0.25) 50%
+            );
+            background-size: 100% 4px;
+            pointer-events: none;
+            z-index: 50;
+            opacity: 0.4;
+        }
+
+        /* Neon Glow Utilities */
+        .glow-cyan {
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.25), inset 0 0 10px rgba(0, 243, 255, 0.1);
+        }
+        .glow-cyan-hover:hover {
+            box-shadow: 0 0 25px rgba(0, 243, 255, 0.5), inset 0 0 15px rgba(0, 243, 255, 0.2);
+            border-color: #00f3ff;
+        }
+        .glow-magenta {
+            box-shadow: 0 0 15px rgba(255, 0, 85, 0.25), inset 0 0 10px rgba(255, 0, 85, 0.1);
+        }
+        .text-glow-cyan {
+            text-shadow: 0 0 10px rgba(0, 243, 255, 0.7);
+        }
+        .text-glow-magenta {
+            text-shadow: 0 0 10px rgba(255, 0, 85, 0.7);
+        }
+
+        /* Cyber Chamfered Corner Clip-Path */
+        .cyber-clip {
+            clip-path: polygon(
+                0 12px, 
+                12px 0, 
+                calc(100% - 12px) 0, 
+                100% 12px, 
+                100% calc(100% - 12px), 
+                calc(100% - 12px) 100%, 
+                12px 100%, 
+                0 calc(100% - 12px)
+            );
+        }
+
+        /* Glitch Animation for Main Title */
+        .glitch-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+        .glitch::before,
+        .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.8;
+        }
+        .glitch::before {
+            color: #00f3ff;
+            z-index: -1;
+            animation: glitch-anim-1 3s infinite linear alternate-reverse;
+        }
+        .glitch::after {
+            color: #ff0055;
+            z-index: -2;
+            animation: glitch-anim-2 2.5s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitch-anim-1 {
+            0%, 92% { clip-path: inset(0 0 0 0); transform: translate(0); }
+            94% { clip-path: inset(20% 0 60% 0); transform: translate(-3px, 1px); }
+            96% { clip-path: inset(70% 0 10% 0); transform: translate(3px, -1px); }
+            98% { clip-path: inset(40% 0 40% 0); transform: translate(-2px, 0); }
+            100% { clip-path: inset(0 0 0 0); transform: translate(0); }
+        }
+
+        @keyframes glitch-anim-2 {
+            0%, 90% { clip-path: inset(0 0 0 0); transform: translate(0); }
+            93% { clip-path: inset(60% 0 15% 0); transform: translate(3px, 1px); }
+            97% { clip-path: inset(10% 0 70% 0); transform: translate(-3px, -1px); }
+            100% { clip-path: inset(0 0 0 0); transform: translate(0); }
+        }
+
+        /* Blinking Cursor */
+        .cursor-blink {
+            animation: blink 1s step-end infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Print Friendly Overrides */
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #111827 !important;
+            }
+            .cyber-grid, .scanlines, .no-print {
+                display: none !important;
+            }
+            .print-card {
+                background: #ffffff !important;
+                border: 1px solid #cbd5e1 !important;
+                box-shadow: none !important;
+                color: #0f172a !important;
+            }
+            .text-cyber-cyan, .text-cyber-magenta, .text-cyber-green {
+                color: #0f172a !important;
+                text-shadow: none !important;
+            }
+        }
+    </style>
 </head>
-<body>
-    <h1>This is my first web page</h1>
+<body class="font-sans antialiased selection:bg-cyber-cyan selection:text-cyber-bg min-h-screen flex flex-col justify-between">
+
+    <!-- Background Visual Layers -->
+    <div class="cyber-grid"></div>
+    <div class="scanlines"></div>
+
+    <!-- Top HUD Navigation Bar -->
+    <header class="relative z-10 border-b border-cyber-cyan/30 bg-cyber-bg/90 backdrop-blur-md sticky top-0 no-print">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center space-x-3">
+                <span class="h-3 w-3 rounded-full bg-cyber-green animate-ping"></span>
+                <span class="font-mono text-xs sm:text-sm tracking-widest text-cyber-cyan">
+                    SYS.ID // <span class="text-white font-bold">ABS-JR-2026</span>
+                </span>
+            </div>
+
+            <div class="flex items-center space-x-2 sm:space-x-4">
+                <!-- Interactive Mode Switcher -->
+                <button id="toggle-grid-btn" class="px-3 py-1.5 rounded border border-cyber-cyan/40 bg-cyber-card hover:bg-cyber-cyan/10 text-cyber-cyan font-mono text-xs transition flex items-center gap-2 cursor-pointer" title="Toggle HUD Overlays">
+                    <i class="fa-solid fa-eye"></i>
+                    <span class="hidden sm:inline">HUD: ON</span>
+                </button>
+
+                <!-- Print / Download Resume Button -->
+                <button onclick="triggerPrint()" class="px-4 py-1.5 rounded bg-cyber-magenta/20 border border-cyber-magenta hover:bg-cyber-magenta hover:text-white text-cyber-magenta font-mono text-xs sm:text-sm font-bold tracking-wider transition duration-300 flex items-center gap-2 shadow-[0_0_12px_rgba(255,0,85,0.4)] cursor-pointer">
+                    <i class="fa-solid fa-file-arrow-down"></i>
+                    <span>EXPORT_DOSSIER</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="relative z-10 max-w-5xl mx-auto w-full px-4 sm:px-6 py-8 sm:py-12 space-y-8">
+
+        <!-- HERO / IDENTITY DOSSIER SECTION -->
+        <section class="print-card relative bg-cyber-card/90 border border-cyber-cyan/40 rounded-xl p-6 sm:p-10 glow-cyan transition-all duration-300">
+            <!-- Corner Brackets -->
+            <div class="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-cyber-cyan rounded-tl-xl"></div>
+            <div class="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-cyber-magenta rounded-tr-xl"></div>
+            <div class="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-cyber-magenta rounded-bl-xl"></div>
+            <div class="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-cyber-cyan rounded-br-xl"></div>
+
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                <div class="space-y-3">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyber-cyan/10 border border-cyber-cyan/30 font-mono text-xs text-cyber-cyan">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span>VERIFIED PERSONNEL RECORD</span>
+                    </div>
+
+                    <!-- Name -->
+                    <div class="glitch-wrapper">
+                        <h1 class="glitch font-orbitron text-3xl sm:text-5xl font-black tracking-wider text-white uppercase" data-text="Alfredo B Sinfuego Jr">
+                            Alfredo B Sinfuego Jr
+                        </h1>
+                    </div>
+
+                    <!-- Role & Department -->
+                    <div class="flex flex-wrap items-center gap-3 pt-1 font-mono">
+                        <h2 class="text-lg sm:text-xl text-cyber-cyan text-glow-cyan font-bold flex items-center gap-2">
+                            <i class="fa-solid fa-terminal text-sm"></i>
+                            <span>Administrative Janitor</span>
+                        </h2>
+                        <span class="text-gray-500">//</span>
+                        <h3 class="text-base sm:text-lg text-cyber-magenta text-glow-magenta font-semibold flex items-center gap-2">
+                            <i class="fa-solid fa-server text-sm"></i>
+                            <span>IT Department</span>
+                        </h3>
+                    </div>
+
+                    <!-- Dynamic Typing Tagline -->
+                    <div class="pt-2 font-mono text-sm sm:text-base text-cyber-green bg-black/40 border-l-2 border-cyber-green px-3 py-2 rounded-r">
+                        <span class="text-gray-400">&gt; </span><span id="typewriter-text"></span><span class="cursor-blink text-cyber-green font-bold">_</span>
+                    </div>
+                </div>
+
+                <!-- Cyber Avatar / Emblem -->
+                <div class="self-center md:self-auto shrink-0">
+                    <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-xl bg-gradient-to-br from-cyber-cyan/20 via-cyber-bg to-cyber-magenta/20 border border-cyber-cyan/50 flex flex-col items-center justify-center relative group overflow-hidden">
+                        <i class="fa-solid fa-user-astronaut text-4xl sm:text-5xl text-cyber-cyan group-hover:scale-110 transition-transform duration-300"></i>
+                        <span class="font-mono text-[10px] text-gray-400 mt-2 tracking-widest">LVL.01 DEV</span>
+                        <div class="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-cyber-cyan to-cyber-magenta"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bio / About Statements -->
+            <div class="mt-8 pt-6 border-t border-gray-800 grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-cyber-bg/80 border border-gray-800 hover:border-cyber-cyan/50 rounded-lg p-4 transition flex items-start gap-3">
+                    <i class="fa-solid fa-building-columns text-cyber-cyan mt-1"></i>
+                    <p class="text-sm sm:text-base text-gray-200">I am a government employee.</p>
+                </div>
+                <div class="bg-cyber-bg/80 border border-gray-800 hover:border-cyber-magenta/50 rounded-lg p-4 transition flex items-start gap-3">
+                    <i class="fa-solid fa-code text-cyber-magenta mt-1"></i>
+                    <p class="text-sm sm:text-base text-gray-200">I am learning HTML and CSS.</p>
+                </div>
+                <div class="bg-cyber-bg/80 border border-gray-800 hover:border-cyber-green/50 rounded-lg p-4 transition flex items-start gap-3">
+                    <i class="fa-solid fa-laptop-code text-cyber-green mt-1"></i>
+                    <p class="text-sm sm:text-base text-gray-200">I want to build my own portfolio website.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- TWO-COLUMN GRID: SKILLS & LIFE GOALS -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+            <!-- MY SKILLS MODULE -->
+            <section class="print-card bg-cyber-card/90 border border-gray-800 hover:border-cyber-cyan/40 rounded-xl p-6 sm:p-8 transition-all duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="font-orbitron text-xl sm:text-2xl font-bold text-cyber-green tracking-wide flex items-center gap-3">
+                            <i class="fa-solid fa-microchip"></i>
+                            <span>My Skills</span>
+                        </h2>
+                        <span class="font-mono text-xs text-gray-400 border border-gray-700 px-2 py-1 rounded">MODULES: 03</span>
+                    </div>
+
+                    <p class="font-mono text-xs text-gray-400 mb-5 no-print">
+                        // Click any skill module below to run diagnostic scan
+                    </p>
+
+                    <div class="space-y-5" id="skills-container">
+                        <!-- Skill 1: Microsoft Word -->
+                        <div onclick="inspectSkill('Microsoft Word', 88, 'Document formatting, administrative reports, and official correspondence.')" class="skill-card group cursor-pointer bg-cyber-bg/90 border border-gray-800 rounded-lg p-4 glow-cyan-hover transition-all">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="font-mono font-bold text-white group-hover:text-cyber-cyan transition flex items-center gap-2">
+                                    <i class="fa-solid fa-file-word text-cyber-cyan"></i>
+                                    Microsoft Word
+                                </span>
+                                <span class="font-mono text-xs text-cyber-cyan">88% // ACTIVE</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-gray-900 rounded-full overflow-hidden border border-gray-800">
+                                <div class="skill-bar h-full bg-gradient-to-r from-cyber-cyan to-blue-500 rounded-full transition-all duration-1000" style="width: 0%" data-target="88%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Skill 2: Microsoft Excel -->
+                        <div onclick="inspectSkill('Microsoft Excel', 82, 'Data organization, inventory tracking, spreadsheets, and basic formulas.')" class="skill-card group cursor-pointer bg-cyber-bg/90 border border-gray-800 rounded-lg p-4 glow-cyan-hover transition-all">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="font-mono font-bold text-white group-hover:text-cyber-green transition flex items-center gap-2">
+                                    <i class="fa-solid fa-file-excel text-cyber-green"></i>
+                                    Microsoft Excel
+                                </span>
+                                <span class="font-mono text-xs text-cyber-green">82% // ACTIVE</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-gray-900 rounded-full overflow-hidden border border-gray-800">
+                                <div class="skill-bar h-full bg-gradient-to-r from-cyber-green to-emerald-500 rounded-full transition-all duration-1000" style="width: 0%" data-target="82%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Skill 3: Basic Computer Knowledge -->
+                        <div onclick="inspectSkill('Basic Computer Knowledge', 90, 'Hardware maintenance awareness, OS navigation, file management, and IT support readiness.')" class="skill-card group cursor-pointer bg-cyber-bg/90 border border-gray-800 rounded-lg p-4 glow-cyan-hover transition-all">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="font-mono font-bold text-white group-hover:text-cyber-magenta transition flex items-center gap-2">
+                                    <i class="fa-solid fa-desktop text-cyber-magenta"></i>
+                                    Basic Computer Knowledge
+                                </span>
+                                <span class="font-mono text-xs text-cyber-magenta">90% // CORE</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-gray-900 rounded-full overflow-hidden border border-gray-800">
+                                <div class="skill-bar h-full bg-gradient-to-r from-cyber-magenta to-purple-500 rounded-full transition-all duration-1000" style="width: 0%" data-target="90%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Diagnostic Output Box -->
+                <div id="skill-diagnostic" class="mt-6 bg-black/60 border border-cyber-cyan/30 rounded-lg p-3 font-mono text-xs text-gray-300 no-print">
+                    <span class="text-cyber-cyan">[DIAGNOSTIC READY]:</span> Select a skill module above to inspect proficiency telemetry.
+                </div>
+            </section>
+
+            <!-- MY LIFE GOAL & INTERACTIVE SYSTEM TERMINAL -->
+            <section class="print-card bg-cyber-card/90 border border-gray-800 hover:border-cyber-magenta/40 rounded-xl p-6 sm:p-8 transition-all duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="font-orbitron text-xl sm:text-2xl font-bold text-cyber-cyan text-center tracking-wide flex items-center gap-3">
+                            <i class="fa-solid fa-crosshairs text-cyber-magenta"></i>
+                            <span>My Life Goal</span>
+                        </h2>
+
+                        <!-- Interactive System Status / Career Progress Toggle -->
+                        <button id="career-toggle-btn" onclick="toggleCareerTerminal()" class="no-print px-3 py-1 rounded bg-cyber-cyan/10 border border-cyber-cyan/50 hover:bg-cyber-cyan hover:text-cyber-bg text-cyber-cyan font-mono text-xs transition cursor-pointer">
+                            <i class="fa-solid fa-terminal mr-1"></i> RUN_PROGRESS_LOG
+                        </button>
+                    </div>
+
+                    <!-- Goals List (Preserving exact items & subtle right-alignment accent on item 2) -->
+                    <div class="space-y-4">
+                        <div class="bg-cyber-bg/90 border-l-4 border-cyber-cyan rounded-r-lg p-4 flex items-center justify-between">
+                            <p class="text-gray-100 font-medium">To learn web development.</p>
+                            <span class="font-mono text-xs px-2 py-0.5 rounded bg-cyber-cyan/20 text-cyber-cyan">IN_PROGRESS</span>
+                        </div>
+
+                        <div class="bg-cyber-bg/90 border-r-4 border-cyber-magenta rounded-l-lg p-4 flex items-center justify-between">
+                            <span class="font-mono text-xs px-2 py-0.5 rounded bg-cyber-magenta/20 text-cyber-magenta">UPGRADING</span>
+                            <p class="text-gray-100 font-medium text-right">To improve my Career skills.</p>
+                        </div>
+
+                        <div class="bg-cyber-bg/90 border-l-4 border-cyber-green rounded-r-lg p-4 flex items-center justify-between">
+                            <p class="text-gray-100 font-medium">To build my own portfolio website.</p>
+                            <span class="font-mono text-xs px-2 py-0.5 rounded bg-cyber-green/20 text-cyber-green">TARGET_LOCKED</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Terminal Console Log -->
+                <div id="terminal-window" class="mt-6 bg-black border border-gray-800 rounded-lg overflow-hidden font-mono text-xs no-print">
+                    <div class="bg-gray-900 px-3 py-1.5 border-b border-gray-800 flex items-center justify-between">
+                        <div class="flex items-center space-x-1.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-yellow-500"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-green-500"></span>
+                            <span class="text-gray-400 ml-2">alfredo@it-dept:~/career-goals</span>
+                        </div>
+                        <span id="terminal-status" class="text-cyber-green">ONLINE</span>
+                    </div>
+                    <div id="terminal-body" class="p-3 space-y-1.5 text-gray-300 max-h-36 overflow-y-auto">
+                        <div class="text-cyber-cyan">$ status --career-roadmap</div>
+                        <div>&gt; [OK] Role: Administrative Janitor @ IT Department</div>
+                        <div>&gt; [OK] Training: HTML5 &amp; CSS3 Fundamentals</div>
+                        <div class="text-cyber-green">&gt; [ACTIVE] Objective: Build personal portfolio website</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- WELCOME TO MY PORTFOLIO / CSS ALIGNMENT DEMONSTRATION MODULE -->
+        <section class="print-card bg-cyber-card/90 border border-cyber-magenta/40 rounded-xl p-6 sm:p-8 glow-magenta relative overflow-hidden">
+            <div class="max-w-3xl mx-auto text-center space-y-4">
+                <div class="inline-block px-3 py-1 rounded bg-cyber-magenta/10 border border-cyber-magenta/30 font-mono text-xs text-cyber-magenta">
+                    &lt;SECTION :: PORTFOLIO_SHOWCASE&gt;
+                </div>
+
+                <h2 class="font-orbitron text-2xl sm:text-3xl font-bold text-white text-center tracking-wide">
+                    Welcome to My Portfolio
+                </h2>
+
+                <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+                    This is a sample paragraph showing how text alignment works in CSS. We can control how text looks using simple CSS properties.
+                </p>
+
+                <!-- Interactive CSS Alignment Sandbox (Enhances the user's original alignment concept) -->
+                <div class="pt-4 no-print">
+                    <div class="inline-flex flex-wrap justify-center gap-2 bg-cyber-bg p-1.5 rounded-lg border border-gray-800">
+                        <button onclick="setSandboxAlign('left')" class="align-btn px-3 py-1.5 rounded font-mono text-xs bg-cyber-cyan/20 text-cyber-cyan border border-cyber-cyan/50 cursor-pointer">
+                            text-align: left
+                        </button>
+                        <button onclick="setSandboxAlign('center')" class="align-btn px-3 py-1.5 rounded font-mono text-xs text-gray-400 hover:text-white cursor-pointer">
+                            text-align: center
+                        </button>
+                        <button onclick="setSandboxAlign('right')" class="align-btn px-3 py-1.5 rounded font-mono text-xs text-gray-400 hover:text-white cursor-pointer">
+                            text-align: right
+                        </button>
+                    </div>
+
+                    <div class="mt-4 bg-black/60 border border-gray-800 rounded-lg p-4">
+                        <p id="alignment-demo-text" class="font-mono text-xs sm:text-sm text-cyber-cyan text-left transition-all duration-300">
+                            // Live CSS Preview: This text dynamically shifts alignment using JavaScript &amp; CSS properties!
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 border-t border-gray-800/80 bg-cyber-bg/90 py-6 mt-8">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-gray-400">
+            <div>
+                <span class="text-cyber-cyan">ALFREDO B SINFUEGO JR</span> // IT DEPARTMENT
+            </div>
+            <div class="flex items-center gap-4">
+                <span>BUILT WITH HTML • CSS • JS</span>
+                <span class="text-cyber-green">● SYSTEM READY</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification Container (Replaces alert) -->
+    <div id="cyber-toast" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none no-print">
+        <div class="bg-cyber-card border border-cyber-cyan text-white px-4 py-3 rounded-lg shadow-[0_0_20px_rgba(0,243,255,0.4)] font-mono text-xs flex items-center gap-3">
+            <i class="fa-solid fa-circle-info text-cyber-cyan text-base"></i>
+            <span id="toast-message">System initialized.</span>
+        </div>
+    </div>
+
+    <!-- Interactive Cyber JavaScript -->
+    <script>
+        // 1. Dynamic Typewriter Effect for Tagline
+        const phrases = [
+            "Government Employee // IT Department",
+            "Learning HTML5 & CSS3 Architecture...",
+            "Building My Personal Portfolio Website..."
+        ];
+        let phraseIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typewriterEl = document.getElementById('typewriter-text');
+
+        function runTypewriter() {
+            const currentPhrase = phrases[phraseIndex];
+            
+            if (isDeleting) {
+                typewriterEl.textContent = currentPhrase.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typewriterEl.textContent = currentPhrase.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let speed = isDeleting ? 35 : 65;
+
+            if (!isDeleting && charIndex === currentPhrase.length) {
+                speed = 2000; // Pause at end of sentence
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                phraseIndex = (phraseIndex + 1) % phrases.length;
+                speed = 400;
+            }
+
+            setTimeout(runTypewriter, speed);
+        }
+
+        // 2. Animate Skill Bars on Load
+        function animateSkillBars() {
+            const bars = document.querySelectorAll('.skill-bar');
+            bars.forEach(bar => {
+                const target = bar.getAttribute('data-target');
+                setTimeout(() => {
+                    bar.style.width = target;
+                }, 300);
+            });
+        }
+
+        // 3. Interactive Skill Diagnostic Inspector
+        function inspectSkill(name, level, description) {
+            const diagBox = document.getElementById('skill-diagnostic');
+            diagBox.innerHTML = `
+                <div class="flex items-center justify-between mb-1">
+                    <span class="text-cyber-green font-bold">[SCAN COMPLETE: ${name.toUpperCase()}]</span>
+                    <span class="text-cyber-cyan">SYNC: ${level}%</span>
+                </div>
+                <p class="text-gray-300">${description}</p>
+            `;
+            diagBox.classList.add('border-cyber-green');
+            setTimeout(() => diagBox.classList.remove('border-cyber-green'), 800);
+        }
+
+        // 4. Interactive Career Progress Terminal Simulator
+        let logCounter = 0;
+        const extraLogs = [
+            { cmd: "$ check --skill-upgrade", out: "> [INFO] Practicing CSS flexbox, grid, and text-alignment." },
+            { cmd: "$ deploy --goal-tracker", out: "> [OK] Milestone 1: Government IT Dept Service [ACTIVE]" },
+            { cmd: "$ compile --portfolio", out: "> [SUCCESS] Cyber Resume Interface v2.0 compiled cleanly." }
+        ];
+
+        function toggleCareerTerminal() {
+            const terminalBody = document.getElementById('terminal-body');
+            const log = extraLogs[logCounter % extraLogs.length];
+            logCounter++;
+
+            const cmdLine = document.createElement('div');
+            cmdLine.className = 'text-cyber-magenta pt-1';
+            cmdLine.textContent = log.cmd;
+
+            const outLine = document.createElement('div');
+            outLine.className = 'text-gray-200';
+            outLine.textContent = log.out;
+
+            terminalBody.appendChild(cmdLine);
+            terminalBody.appendChild(outLine);
+            terminalBody.scrollTop = terminalBody.scrollHeight;
+
+            showToast("Career progress telemetry updated.");
+        }
+
+        // 5. Interactive CSS Alignment Sandbox
+        function setSandboxAlign(alignment) {
+            const demoText = document.getElementById('alignment-demo-text');
+            demoText.style.textAlign = alignment;
+            demoText.textContent = `// Active Property: text-align: ${alignment}; — Controlling layout with CSS!`;
+
+            // Update active button styles
+            document.querySelectorAll('.align-btn').forEach(btn => {
+                btn.className = 'align-btn px-3 py-1.5 rounded font-mono text-xs text-gray-400 hover:text-white cursor-pointer';
+            });
+            event.target.className = 'align-btn px-3 py-1.5 rounded font-mono text-xs bg-cyber-cyan/20 text-cyber-cyan border border-cyber-cyan/50 cursor-pointer';
+        }
+
+        // 6. Toggle HUD Grid & Scanlines
+        const hudBtn = document.getElementById('toggle-grid-btn');
+        let hudEnabled = true;
+        hudBtn.addEventListener('click', () => {
+            hudEnabled = !hudEnabled;
+            document.querySelector('.cyber-grid').style.display = hudEnabled ? 'block' : 'none';
+            document.querySelector('.scanlines').style.display = hudEnabled ? 'block' : 'none';
+            hudBtn.innerHTML = hudEnabled 
+                ? '<i class="fa-solid fa-eye"></i><span class="hidden sm:inline">HUD: ON</span>'
+                : '<i class="fa-solid fa-eye-slash"></i><span class="hidden sm:inline">HUD: OFF</span>';
+            showToast(hudEnabled ? "Cyber HUD overlays enabled." : "Cyber HUD overlays minimized.");
+        });
+
+        // 7. Print / Export Resume Function
+        function triggerPrint() {
+            showToast("Preparing print-ready dossier...");
+            setTimeout(() => {
+                window.print();
+            }, 400);
+        }
+
+        // 8. Custom Toast Notification Helper
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('cyber-toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = message;
+            
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3000);
+        }
+
+        // Initialize on Window Load
+        window.addEventListener('DOMContentLoaded', () => {
+            runTypewriter();
+            animateSkillBars();
+        });
+    </script>
 </body>
 </html>
-
